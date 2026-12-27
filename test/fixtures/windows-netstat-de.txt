@@ -1,0 +1,7 @@
+
+Aktive Verbindungen
+
+  Proto  Lokale Adresse         Remoteadresse          Status          PID
+  TCP    0.0.0.0:3000           0.0.0.0:0              ABHÖREN         1111
+  TCP    127.0.0.1:8080         0.0.0.0:0              ABHOREN         2222
+  TCP    127.0.0.1:3000         127.0.0.1:50000        HERGESTELLT     1111

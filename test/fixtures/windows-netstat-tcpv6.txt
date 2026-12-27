@@ -1,0 +1,9 @@
+
+Active Connections
+
+  Proto  Local Address          Foreign Address        State           PID
+  TCP    [::]:3000              [::]:0                 LISTENING       1234
+  TCP    [::1]:5173             [::]:0                 LISTENING       5678
+  TCPv6  [::1]:8080             [::]:0                 LISTENING       9012
+  TCPv6  [::]:4200              [::]:0                 LISTENING       3333
+  TCP    [::1]:5173             [::1]:54321            ESTABLISHED     5678
