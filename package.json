@@ -1,0 +1,47 @@
+{
+  "name": "port-killer",
+  "version": "1.0.0",
+  "description": "Fast, zero-config interactive CLI to list and kill stuck local dev ports",
+  "type": "module",
+  "bin": {
+    "port-killer": "./bin/port-killer.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node ./bin/port-killer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "FunkyBeatz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FunkyBeatz/port-killer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FunkyBeatz/port-killer/issues"
+  },
+  "homepage": "https://github.com/FunkyBeatz/port-killer#readme",
+  "keywords": [
+    "port",
+    "kill",
+    "cli",
+    "dev",
+    "development",
+    "tcp",
+    "listen",
+    "process",
+    "tui",
+    "cross-platform",
+    "localhost",
+    "node"
+  ],
+  "dependencies": {}
+}

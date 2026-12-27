@@ -1,0 +1,8 @@
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 0.0.0.0:3000            0.0.0.0:*               LISTEN      1234/node
+tcp        0      0 127.0.0.1:5173          0.0.0.0:*               LISTEN      5678/node
+tcp6       0      0 :::3000                 :::*                    LISTEN      1234/node
+tcp6       0      0 ::1:8080                :::*                    LISTEN      9012/python3
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      100/sshd
+tcp        0      0 0.0.0.0:4200            0.0.0.0:*               LISTEN      3333/node

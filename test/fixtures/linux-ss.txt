@@ -1,0 +1,8 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      511          0.0.0.0:3000      0.0.0.0:*    users:(("node",pid=1234,fd=23))
+LISTEN 0      511             [::]:3000         [::]:*    users:(("node",pid=1234,fd=24))
+LISTEN 0      511        127.0.0.1:5173      0.0.0.0:*    users:(("node",pid=5678,fd=19))
+LISTEN 0      511            [::1]:8080         [::]:*    users:(("python3",pid=9012,fd=10))
+LISTEN 0      511          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=100,fd=3))
+LISTEN 0      511          0.0.0.0:4200      0.0.0.0:*    users:(("node",pid=3333,fd=12))
+LISTEN 0      511          0.0.0.0:5432      0.0.0.0:*    users:(("postgres",pid=999,fd=5))
