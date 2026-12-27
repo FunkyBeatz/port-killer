@@ -1,103 +1,93 @@
 # port-killer
 
-Fast, zero-config, tiny-footprint CLI to **list and kill stuck local development ports** — Windows, macOS, and Linux.
+![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)
+![Node 18+](https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=flat)
+![Zero Deps](https://img.shields.io/badge/dependencies-0-success?style=flat)
+
+**Fix "Port 3000 is already in use" in 2 seconds.**
+
+Stop Googling terminal commands or restarting your computer. One command lists every running local server and kills the stuck one. Works on Mac, Windows, and Linux.
+
+---
+
+## Paste this in your terminal
+
+No install needed:
 
 ```bash
 npx port-killer
 ```
 
-No native addons. No heavy dependencies. Pure Node.js (≥18) + ANSI terminal UI.
-
----
-
-## Quick start
+Already know the stuck port? Kill it directly:
 
 ```bash
-# Interactive TUI (TTY)
-npx port-killer
-
-# Kill one or more ports
 npx port-killer 3000
-npx port-killer 3000 5173
-
-# List and exit
-npx port-killer -l
-npx port-killer -l --json
-npx port-killer -l -a          # all listening TCP ports
-```
-
-Install globally (optional):
-
-```bash
-npm install -g port-killer
-port-killer
 ```
 
 ---
 
-## Interactive keybindings
+## When you need this
 
-| Key | Action |
-|-----|--------|
-| `↑` / `↓` or `j` / `k` | Move selection |
-| `Enter` or `x` | Kill highlighted port (or selected ports) |
-| `Space` | Toggle multi-select |
-| `/` | Live-filter by port, PID, process, or command |
-| `r` | Refresh |
-| `a` | Toggle common-dev ports ↔ all listening ports |
-| `q` / `Esc` / `Ctrl+C` | Exit and restore the terminal |
-
-Common local-dev ports (3000, 5173, 8080, …) are highlighted and sorted first.
+- Your app throws `EADDRINUSE: address already in use :::3000`
+- You closed your editor, but the dev server stayed running
+- Vite bumped you to port `5174` and broke your login redirect
 
 ---
 
-## Flags
+## What you will see
 
-| Flag | Description |
-|------|-------------|
-| `-l`, `--list` | Print listening ports as a table and exit |
-| `--json` | Machine-readable JSON (use with `--list`) |
-| `-a`, `--all` | Include all listening TCP ports |
-| `-f`, `--force` | Force-kill (`SIGKILL` / `taskkill /F`) |
-| `-h`, `--help` | Show help |
-| `-v`, `--version` | Show version |
+```text
+  PORT   APP        PID     COMMAND
+> 3000   node       48210   next dev
+  5173   node       51092   vite
 
-Non-TTY sessions (piped stdout/stdin) automatically use list mode.
-
----
-
-## Cross-platform notes
-
-| OS | Discovery | Kill |
-|----|-----------|------|
-| **Windows** | `netstat -ano -p tcp` + `tasklist` (locale-aware listen detection) | `taskkill /PID … /T` → `/F` |
-| **macOS** | `lsof -nP -iTCP -sTCP:LISTEN` + `ps` | `SIGTERM` → `SIGKILL` |
-| **Linux** | `ss -lptn`, then `lsof`, then `netstat -tulpn` | `SIGTERM` → `SIGKILL` |
-
-Dual-stack IPv4/IPv6 listeners for the same PID + port are deduplicated. Permission errors and already-exited processes are handled without crashing.
-
----
-
-## Examples
-
-```bash
-# Free a stuck Vite / Next.js port
-npx port-killer 5173
-
-# Inspect everything listening
-npx port-killer -l -a
-
-# Scriptable JSON
-npx port-killer --list --json --all | jq '.[].port'
+  [Up/Down] Pick   [Enter] Kill   [q] Quit
 ```
 
+Pick the stuck server, press `Enter`, done.
+
 ---
 
-## Development
+## The only 3 commands you need
 
-```bash
-npm test
-node ./bin/port-killer.js -l
-```
+| What you want | Command |
+| --- | --- |
+| Pick from a live list | `npx port-killer` |
+| Kill port 3000 right now | `npx port-killer 3000` |
+| Kill multiple ports at once | `npx port-killer 3000 5173` |
+
+---
+
+## Is it safe?
+
+- **100% local:** runs only on your computer, zero internet calls
+- **Zero dependencies:** tiny Node 18+ script, nothing bloated installed
+- **No login or tracking:** open source and free forever
+
+---
+
+## If something goes wrong
+
+| What happened | Quick fix |
+| --- | --- |
+| `npx: command not found` | Install Node.js 18+ from [nodejs.org](https://nodejs.org) and restart your terminal |
+| `Permission denied` / `Access denied` | Run `sudo npx port-killer` (Mac/Linux) or open terminal as Admin (Windows) |
+| Port is still stuck after killing | Force kill it with `npx port-killer 3000 --force` |
+| My port is not showing up | Press `a` in the list (or run `npx port-killer -l -a`) to show all ports |
+
+---
+
+<details>
+<summary><strong>Power user flags &amp; shortcuts (click to expand)</strong></summary>
+
+- `-l, --list` : print listening ports and exit
+- `--json` : machine-readable JSON output
+- `-a, --all` : show all listening TCP ports
+- `-f, --force` : force kill (`SIGKILL` / `taskkill /F`)
+- Keys: `Space` multi-select, `/` search, `r` refresh, `a` toggle all
+
+</details>
+
+---
 
 MIT © FunkyBeatz
