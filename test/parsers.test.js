@@ -62,6 +62,39 @@ describe('Windows netstat parser', () => {
     const py = joined.find((r) => r.port === 8080);
     assert.equal(py.processName, 'python');
   });
+
+  it('parses IPv6 listening rows from tcpv6 / TCPv6 output', () => {
+    const rows = parseNetstatWindows(load('windows-netstat-tcpv6.txt'));
+    assert.ok(rows.some((r) => r.port === 3000 && r.address === '::' && r.pid === 1234));
+    assert.ok(rows.some((r) => r.port === 5173 && r.address === '::1' && r.pid === 5678));
+    assert.ok(rows.some((r) => r.port === 8080 && r.address === '::1' && r.pid === 9012));
+    assert.ok(rows.some((r) => r.port === 4200 && r.address === '::' && r.pid === 3333));
+    // ESTABLISHED IPv6 connection must be skipped
+    assert.equal(rows.filter((r) => r.port === 5173).length, 1);
+  });
+
+  it('handles Italian multi-word IN ASCOLTO state', () => {
+    const rows = parseNetstatWindows(load('windows-netstat-it.txt'));
+    assert.equal(rows.length, 2);
+    assert.deepEqual(
+      rows.map((r) => ({ port: r.port, pid: r.pid, address: r.address })).sort((a, b) => a.port - b.port),
+      [
+        { port: 3000, pid: 4444, address: '0.0.0.0' },
+        { port: 5173, pid: 5555, address: '::1' },
+      ],
+    );
+  });
+
+  it('merges IPv4 + IPv6 netstat outputs like discoverWindows', () => {
+    const merged = parseNetstatWindows(
+      `${load('windows-netstat.txt')}\n${load('windows-netstat-tcpv6.txt')}`,
+    );
+    const deduped = dedupeListeners(merged);
+    // Dual-stack 3000 (0.0.0.0 + ::) collapses to one row for same pid
+    assert.equal(deduped.filter((r) => r.port === 3000 && r.pid === 1234).length, 1);
+    assert.ok(deduped.some((r) => r.port === 5173));
+    assert.ok(deduped.some((r) => r.port === 8080 && r.address === '::1'));
+  });
 });
 
 describe('macOS lsof parser', () => {

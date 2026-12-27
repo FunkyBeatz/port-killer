@@ -1,0 +1,7 @@
+
+Connessioni attive
+
+  Proto  Indirizzo locale       Indirizzo esterno      Stato           PID
+  TCP    0.0.0.0:3000           0.0.0.0:0              IN ASCOLTO      4444
+  TCP    [::1]:5173             [::]:0                 IN ASCOLTO      5555
+  TCP    127.0.0.1:3000         127.0.0.1:50000        STABILITO       4444

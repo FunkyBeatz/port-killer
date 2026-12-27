@@ -24,15 +24,16 @@ export function parseNetstatWindows(output) {
     if (parts.length < 4) continue;
 
     const proto = parts[0];
-    if (!/^TCP$/i.test(proto)) continue;
+    // Windows uses TCP for IPv4; TCPv6 (or still TCP) for IPv6 rows from -p tcpv6 / -ano
+    if (!/^TCP(v6)?$/i.test(proto)) continue;
 
     const local = parts[1];
     const foreign = parts[2];
     const pid = Number(parts[parts.length - 1]);
     if (!Number.isFinite(pid) || pid < 0) continue;
 
-    // State is usually the second-to-last token when present
-    const state = parts.length >= 5 ? parts[parts.length - 2] : '';
+    // State may be multi-word in some locales (e.g. Italian "IN ASCOLTO")
+    const state = parts.length >= 5 ? parts.slice(3, -1).join(' ') : '';
 
     const isListen = LISTEN_RE.test(state);
     const isNonListen = NON_LISTEN_RE.test(state);
@@ -121,8 +122,12 @@ export function attachProcessNames(listeners, nameMap) {
 }
 
 export async function discoverWindows() {
-  const netstatOut = await runCommand('netstat', ['-ano', '-p', 'tcp'], { soft: true });
-  let listeners = parseNetstatWindows(netstatOut);
+  // -p tcp is IPv4-only; -p tcpv6 covers IPv6 listeners ([::]/3000, [::1]:5173, …)
+  const [tcpOut, tcpv6Out] = await Promise.all([
+    runCommand('netstat', ['-ano', '-p', 'tcp'], { soft: true }),
+    runCommand('netstat', ['-ano', '-p', 'tcpv6'], { soft: true }),
+  ]);
+  let listeners = parseNetstatWindows(`${tcpOut}\n${tcpv6Out}`);
 
   let nameMap = new Map();
   const tasklistOut = await runCommand('tasklist', ['/FO', 'CSV', '/NH'], { soft: true });
