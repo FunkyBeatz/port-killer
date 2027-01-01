@@ -15,13 +15,13 @@ Stop Googling terminal commands or restarting your computer. One command lists e
 No install needed:
 
 ```bash
-npx port-killer
+npx github:FunkyBeatz/port-killer
 ```
 
 Already know the stuck port? Kill it directly:
 
 ```bash
-npx port-killer 3000
+npx github:FunkyBeatz/port-killer 3000
 ```
 
 ---
@@ -52,9 +52,9 @@ Pick the stuck server, press `Enter`, done.
 
 | What you want | Command |
 | --- | --- |
-| Pick from a live list | `npx port-killer` |
-| Kill port 3000 right now | `npx port-killer 3000` |
-| Kill multiple ports at once | `npx port-killer 3000 5173` |
+| Pick from a live list | `npx github:FunkyBeatz/port-killer` |
+| Kill port 3000 right now | `npx github:FunkyBeatz/port-killer 3000` |
+| Kill multiple ports at once | `npx github:FunkyBeatz/port-killer 3000 5173` |
 
 ---
 
@@ -71,9 +71,9 @@ Pick the stuck server, press `Enter`, done.
 | What happened | Quick fix |
 | --- | --- |
 | `npx: command not found` | Install Node.js 18+ from [nodejs.org](https://nodejs.org) and restart your terminal |
-| `Permission denied` / `Access denied` | Run `sudo npx port-killer` (Mac/Linux) or open terminal as Admin (Windows) |
-| Port is still stuck after killing | Force kill it with `npx port-killer 3000 --force` |
-| My port is not showing up | Press `a` in the list (or run `npx port-killer -l -a`) to show all ports |
+| `Permission denied` / `Access denied` | Run `sudo npx github:FunkyBeatz/port-killer` (Mac/Linux) or open terminal as Admin (Windows) |
+| Port is still stuck after killing | Force kill it with `npx github:FunkyBeatz/port-killer 3000 --force` |
+| My port is not showing up | Press `a` in the list (or run `npx github:FunkyBeatz/port-killer -l -a`) to show all ports |
 
 ---
 
