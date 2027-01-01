@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const HELP = `port-killer — list and kill stuck local development ports
+const HELP = `port-killer - list and kill stuck local development ports
 
 Usage:
-  npx port-killer                  Interactive TUI (TTY)
-  port-killer <port> [ports...]    Kill one or more ports
-  port-killer -l                   List listening ports and exit
+  npx github:FunkyBeatz/port-killer                  Interactive TUI (TTY)
+  npx github:FunkyBeatz/port-killer <port> [ports...] Kill one or more ports
+  npx github:FunkyBeatz/port-killer -l               List listening ports and exit
 
 Options:
   -l, --list       Print active listening ports as a table and exit
